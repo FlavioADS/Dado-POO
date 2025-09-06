@@ -15,24 +15,24 @@ public class DadoController {
         new Dado(6),
         new Dado(20)
     ));
-    //private Jogador jogador = new Jogador("João");
+    private Jogador jogador = new Jogador("João");
 
     @GetMapping("/")
     public String home(Model model) {
-        // model.addAttribute("jogador", jogador);
-        // model.addAttribute("dados", dados);
+        model.addAttribute("jogador", jogador);
+        model.addAttribute("dados", dados);
         return "index";
     }
 
-    // @GetMapping("/rolar")
-    // public String rolarDado(@RequestParam int faces, Model model) {
-    //     Dado dado = new Dado(faces);
-    //     int resultado = jogador.rolarDado(dado);
-    //     model.addAttribute("dados", dados);
-    //     model.addAttribute("resultado", resultado);
-    //     model.addAttribute("jogador", jogador);
-    //     return "index";
-    // }
+    @GetMapping("/rolar")
+    public String rolarDado(@RequestParam int faces, Model model) {
+        Dado dado = new Dado(faces);
+        int resultado = jogador.rolarDado(dado);
+        model.addAttribute("dados", dados);
+        model.addAttribute("resultado", resultado);
+        model.addAttribute("jogador", jogador);
+        return "index";
+    }
 
     @GetMapping("/novo-dado")
     public String novoDadoForm() {
